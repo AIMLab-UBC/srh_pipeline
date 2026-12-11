@@ -1,0 +1,32 @@
+# Python / tooling
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.ipynb_checkpoints/
+.venv/
+
+# Outputs live outside the repo (../results, ../logs)
+results/
+logs/
+*.out
+*.err
+tensorboard/
+data_sample/
+
+# Never commit data, weights or patient spreadsheets
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.npy
+*.npz
+*.h5
+*.dcm
+*.svs
+*.qpdata
+*.xlsx
+*.csv
+
+# Secrets
+.env
+*.token

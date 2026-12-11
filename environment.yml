@@ -1,0 +1,47 @@
+# SRH Prostate Biopsy Classification — Conda Environment
+# Usage:  conda env create -f environment.yml
+#         conda activate srh
+name: srh
+
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+
+dependencies:
+  - python>=3.10,<3.13
+  - pip
+
+  # ---------- PyTorch (CUDA 12+) -----------------------------------------
+  # Adjust the cuda version to match your cluster's driver.
+  # For sm_120 (RTX 50xx / Blackwell) you need PyTorch >= 2.6 built with
+  # CUDA >= 12.6.   Use the pytorch-cuda meta-package so conda picks the
+  # correct wheel automatically.
+  - pytorch>=2.4
+  - torchvision>=0.19
+  - pytorch-cuda>=12.1
+
+  # ---------- Core scientific stack --------------------------------------
+  - numpy>=1.24
+  - pandas>=2.0
+  - scipy>=1.11
+  - openpyxl>=3.1        # .xlsx reports (analysis/wce_2026)
+  - scikit-learn>=1.3
+  - pillow>=10.0
+  - opencv>=4.8
+  - tqdm>=4.65
+
+  # ---------- Medical imaging --------------------------------------------
+  - pydicom>=2.4
+  - openslide-python>=1.3   # only H_E/ and overlay tools that read .svs
+
+  # ---------- Logging / visualisation ------------------------------------
+  - tensorboard>=2.14
+  - matplotlib>=3.7
+
+  # ---------- pip-only packages ------------------------------------------
+  - pip:
+      - timm>=1.0
+      - transformers>=4.36
+      - huggingface_hub>=0.20
